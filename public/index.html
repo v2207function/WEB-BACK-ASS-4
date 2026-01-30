@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Analytical Platform — Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Analytical Platform Dashboard</h1>
+        <p>Filter time-series data, visualize trends, and view summary metrics.</p>
+      </div>
+    </div>
+
+    <div class="rightCluster">
+      <!-- Theme Toggle -->
+      <div class="toggle" title="Toggle light/dark theme">
+        <span id="themeLabel">Theme: Dark</span>
+        <div class="switch" id="themeSwitch" role="switch" aria-checked="false" tabindex="0">
+          <div class="knob" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- API Status -->
+      <div class="pill" id="apiBasePill">
+        <span class="dot" id="apiDot"></span>
+        <span id="apiText">API: checking…</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Controls -->
+    <section class="card" aria-label="Controls">
+      <div class="section-title">
+        <h2>Controls</h2>
+        <p class="hint">Tip: seed sample data using <code>npm run seed</code></p>
+      </div>
+
+      <div class="grid">
+        <div class="control">
+          <label for="fieldSelect">Field to analyze</label>
+
+          <select id="fieldSelect">
+            <option value="field1" data-label="Temperature" data-unit="°C" data-desc="Ambient air temperature reading.">🌡️ Temperature (field1) — °C</option>
+            <option value="field2" data-label="Humidity" data-unit="%" data-desc="Relative humidity level in the air.">💧 Humidity (field2) — %</option>
+            <option value="field3" data-label="CO₂" data-unit="ppm" data-desc="Carbon dioxide concentration in parts per million.">🌫️ CO₂ (field3) — ppm</option>
+          </select>
+
+          <div class="hint" id="fieldHint" style="margin-top:10px;">Selected: —</div>
+
+          <!-- Field Legend -->
+          <div class="legendBox" aria-label="Field legend">
+            <div class="hint" style="margin:0 0 8px;">Field Legend</div>
+
+            <div class="legendRow">
+              <div class="legendLeft">
+                <span class="legendKey">field1</span>
+                <div>
+                  <div class="legendName">🌡️ Temperature</div>
+                  <div class="legendDesc">Ambient air temperature reading.</div>
+                </div>
+              </div>
+              <div class="legendUnit">°C</div>
+            </div>
+
+            <div class="legendRow">
+              <div class="legendLeft">
+                <span class="legendKey">field2</span>
+                <div>
+                  <div class="legendName">💧 Humidity</div>
+                  <div class="legendDesc">Relative humidity level in the air.</div>
+                </div>
+              </div>
+              <div class="legendUnit">%</div>
+            </div>
+
+            <div class="legendRow">
+              <div class="legendLeft">
+                <span class="legendKey">field3</span>
+                <div>
+                  <div class="legendName">🌫️ CO₂</div>
+                  <div class="legendDesc">Carbon dioxide concentration in parts per million.</div>
+                </div>
+              </div>
+              <div class="legendUnit">ppm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="control">
+            <label for="startDate">Start date</label>
+            <input id="startDate" type="date" />
+          </div>
+          <div class="control">
+            <label for="endDate">End date</label>
+            <input id="endDate" type="date" />
+          </div>
+        </div>
+
+        <div class="btnRow">
+          <button class="btn" id="loadBtn">
+            <span class="spinner" id="spinner" aria-hidden="true"></span>
+            <span id="btnText">Load & Analyze</span>
+          </button>
+
+          <button class="btn btnSecondary" id="csvBtn" disabled title="Load data first, then download CSV">
+            <span class="dlIcon" aria-hidden="true">⬇️</span>
+            <span>Download CSV</span>
+          </button>
+        </div>
+
+        <div class="metrics" id="metrics">
+          <div class="metric">
+            <div class="k">Average <span class="badge">avg</span></div>
+            <div class="v" id="avg">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">Minimum <span class="badge">min</span></div>
+            <div class="v" id="min">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">Maximum <span class="badge">max</span></div>
+            <div class="v" id="max">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">Std. Dev <span class="badge">σ</span></div>
+            <div class="v" id="stdDev">—</div>
+          </div>
+        </div>
+
+        <div class="status" id="status">
+          Choose a field and date range, then click “Load & Analyze”.
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card" aria-label="Chart">
+      <div class="chart-head">
+        <div>
+          <h2 class="chartTitle">Time-Series Chart</h2>
+          <p class="chart-sub" id="chartSubtitle">Hover points to inspect values.</p>
+        </div>
+        <div class="hint">
+          Endpoints: <code>/api/measurements</code> • <code>/api/measurements/metrics</code>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="foot">
+        <span id="footerLeft">Ready.</span>
+        <span id="footerRight">Tip: try different fields and ranges.</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Your JS -->
+  <script src="/app.js"></script>
+</body>
+</html>
